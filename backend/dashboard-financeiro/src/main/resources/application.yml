@@ -3,10 +3,11 @@ spring:
     name: dashboard-financeiro
 
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/dashboard_financeiro?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
-    username: ${DB_USER:root}
-    password: ${DB_PASSWORD:271121}
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dashboard_financeiro}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 5
 
   jpa:
     hibernate:
@@ -15,7 +16,6 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.MySQLDialect
 
   mail:
     host: smtp.gmail.com
@@ -36,7 +36,7 @@ server:
     include-binding-errors: always
 
 jwt:
-  secret: ${JWT_SECRET:8f2a9c4e7b1d6f3a5e8c0b4d7f1a3e6c9b2d5f8a1c4e7b0d3f6a9c2e5b8d1f4a}
+  secret: ${JWT_SECRET:dev-only-secret-troque-em-producao-0123456789abcdef}
   expiration-ms: 86400000
 
 ai:
